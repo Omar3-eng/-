@@ -1,0 +1,6 @@
+{
+  "name": "موادي",
+  "description": "تطبيق جامعي عصري بتصميم Liquid Glass لمتابعة المواد الدراسية، الجداول، ونسب الإنجاز ومواعيد الامتحانات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

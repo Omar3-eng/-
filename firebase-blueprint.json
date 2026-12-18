@@ -1,0 +1,395 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "University course tracked by the student including lecture progress and schedule.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Course title (1-100 characters)."
+        },
+        "code": {
+          "type": "string",
+          "description": "Course code such as CS302 (0-24 characters)."
+        },
+        "instructor": {
+          "type": "string",
+          "description": "Instructor name (0-80 characters)."
+        },
+        "creditHours": {
+          "type": "integer",
+          "description": "Credit hours (1-12)."
+        },
+        "semester": {
+          "type": "string",
+          "description": "Academic semester label (0-40 characters)."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["cyan", "violet", "emerald", "amber", "rose", "blue"],
+          "description": "Liquid Glass tint key."
+        },
+        "completedTopics": {
+          "type": "integer",
+          "description": "Number of studied lectures or chapters (0-200)."
+        },
+        "totalTopics": {
+          "type": "integer",
+          "description": "Total lectures or chapters (1-200)."
+        },
+        "scheduleNote": {
+          "type": "string",
+          "description": "Lecture days, time, and hall note (0-120 characters)."
+        },
+        "targetGrade": {
+          "type": "string",
+          "description": "Target grade label (0-10 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "code",
+        "instructor",
+        "creditHours",
+        "semester",
+        "colorKey",
+        "completedTopics",
+        "totalTopics",
+        "scheduleNote",
+        "targetGrade",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "University exam or assessment linked to a course with countdown, location, readiness, and score.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Parent course document ID."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Denormalized course title (1-100 characters)."
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Denormalized course code (0-24 characters)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Exam title (1-120 characters)."
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["QUIZ", "MIDTERM", "FINAL", "LAB", "PROJECT"],
+          "description": "Exam category."
+        },
+        "examDateMillis": {
+          "type": "integer",
+          "description": "Scheduled exam epoch milliseconds."
+        },
+        "location": {
+          "type": "string",
+          "description": "Exam hall or room (0-120 characters)."
+        },
+        "seatNumber": {
+          "type": "string",
+          "description": "Seat number note (0-40 characters)."
+        },
+        "syllabusTopics": {
+          "type": "string",
+          "description": "Syllabus chapters covered (0-300 characters)."
+        },
+        "readinessPercent": {
+          "type": "integer",
+          "description": "Student preparation readiness percentage (0-100)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the exam has been completed."
+        },
+        "scoreObtained": {
+          "type": "integer",
+          "description": "Obtained score when completed (0-1000)."
+        },
+        "maxScore": {
+          "type": "integer",
+          "description": "Maximum possible score (1-1000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseName",
+        "courseCode",
+        "title",
+        "examType",
+        "examDateMillis",
+        "location",
+        "seatNumber",
+        "syllabusTopics",
+        "readinessPercent",
+        "completed",
+        "scoreObtained",
+        "maxScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "User study plan organizing daily revision goals across courses and upcoming exams.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Study plan title (1-120 characters)."
+        },
+        "goalNote": {
+          "type": "string",
+          "description": "Optional goal or focus summary (0-240 characters)."
+        },
+        "dailyHours": {
+          "type": "integer",
+          "description": "Target daily study hours (1-12)."
+        },
+        "totalDays": {
+          "type": "integer",
+          "description": "Plan duration in days (1-90)."
+        },
+        "startDateMillis": {
+          "type": "integer",
+          "description": "Plan start date epoch milliseconds."
+        },
+        "autoGenerated": {
+          "type": "boolean",
+          "description": "Whether the plan was generated from courses and exams."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["cyan", "violet", "emerald", "amber", "rose", "blue"],
+          "description": "Liquid Glass tint key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "goalNote",
+        "dailyHours",
+        "totalDays",
+        "startDateMillis",
+        "autoGenerated",
+        "colorKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Individual scheduled study session within a StudyPlan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "planId": {
+          "type": "string",
+          "description": "Parent StudyPlan document ID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Optional linked Course document ID."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Denormalized course name (0-100 characters)."
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["cyan", "violet", "emerald", "amber", "rose", "blue"],
+          "description": "Liquid Glass tint key."
+        },
+        "title": {
+          "type": "string",
+          "description": "Study session topic or action (1-140 characters)."
+        },
+        "dayOffset": {
+          "type": "integer",
+          "description": "Zero-based day offset from plan start date (0-90)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Planned session duration in minutes (10-480)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the study session is completed."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order within the plan (0-500)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update."
+        }
+      },
+      "required": [
+        "userId",
+        "planId",
+        "courseId",
+        "courseName",
+        "colorKey",
+        "title",
+        "dayOffset",
+        "durationMinutes",
+        "completed",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseLecture": {
+      "title": "CourseLecture",
+      "description": "Individual university lecture belonging to a Course with study verification flag and notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Parent Course document ID."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Denormalized course title (1-100 characters)."
+        },
+        "lectureNumber": {
+          "type": "integer",
+          "description": "Lecture number or order (1-200)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Lecture title or topic (1-140 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional study notes or textbook pages (0-300 characters)."
+        },
+        "studied": {
+          "type": "boolean",
+          "description": "Whether the student has verified studying this lecture."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on update."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseName",
+        "lectureNumber",
+        "title",
+        "notes",
+        "studied",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/courses/{courseId}": {
+      "schema": {
+        "$ref": "#/entities/Course"
+      },
+      "description": "User-scoped university courses."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": {
+        "$ref": "#/entities/Exam"
+      },
+      "description": "User-scoped university exams linked to user courses."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/StudyPlan"
+      },
+      "description": "User-scoped study plans."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/StudyTask"
+      },
+      "description": "User-scoped study sessions belonging to a study plan."
+    },
+    "/users/{userId}/lectures/{lectureId}": {
+      "schema": {
+        "$ref": "#/entities/CourseLecture"
+      },
+      "description": "User-scoped individual lectures belonging to a course with study verification."
+    }
+  }
+}

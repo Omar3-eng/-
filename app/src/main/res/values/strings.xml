@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">موادي</string>
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_courses">المواد</string>
+    <string name="nav_exams">الامتحانات</string>
+    <string name="nav_overview">حسابي</string>
+    <string name="auth_title">موادي بتصميم Liquid Glass</string>
+    <string name="auth_subtitle">نظّم موادك الجامعية، تابع إنجاز محاضراتك، واستعد لامتحاناتك بعدّ تنازلي ذكي ومزامنة سحابية آمنة.</string>
+    <string name="auth_google_button">تسجيل الدخول بحساب Google</string>
+    <string name="error_generic_sync">تعذّر الاتصال بالسحابة، يرجى المحاولة مرة أخرى.</string>
+    <string name="credits_prepared_by">تم الإعداد بواسطة مستر عمر عبدالحميد ويوسف سيد</string>
+</resources>
